@@ -59,7 +59,8 @@ class DeloreanTests(unittest.TestCase):
 
     def test_hash_consistent_with_equality(self):
         # Equal objects (same instant, different timezone) must hash equal.
-        other = self.do.shift("US/Pacific")
+        other = deepcopy(self.do).shift("US/Pacific")
+        self.assertIsNot(self.do, other)
         self.assertEqual(self.do, other)
         self.assertEqual(hash(self.do), hash(other))
         self.assertEqual(len({self.do, other}), 1)

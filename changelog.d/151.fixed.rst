@@ -1,0 +1,4 @@
+``Delorean`` objects are hashable again on Python 3. Defining ``__eq__``
+without ``__hash__`` had left them unhashable, so they could not be put in a set
+or used as a dict key. The hash follows ``epoch``, the value ``__eq__``
+compares, so equal objects in different timezones hash the same.

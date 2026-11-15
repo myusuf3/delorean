@@ -370,6 +370,8 @@ class Delorean(object):
 
         This is a destructive method, modifies the internal datetime
         object associated with the Delorean object.
+        Since it changes the instant, the hash changes too, so do not
+        truncate an object that is already in a set or used as a dict key.
 
         .. testsetup::
 
