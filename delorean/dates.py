@@ -240,6 +240,10 @@ class Delorean(object):
             return self.epoch == other.epoch
         return False
 
+    def __hash__(self):
+        # Hash on what __eq__ compares, so equal instants hash equal.
+        return hash(self.epoch)
+
     def __lt__(self, other):
         return self.epoch < other.epoch
 
@@ -366,6 +370,8 @@ class Delorean(object):
 
         This is a destructive method, modifies the internal datetime
         object associated with the Delorean object.
+        Since it changes the instant, the hash changes too, so do not
+        truncate an object that is already in a set or used as a dict key.
 
         .. testsetup::
 
