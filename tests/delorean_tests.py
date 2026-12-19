@@ -558,6 +558,13 @@ class DeloreanTests(unittest.TestCase):
         self.assertEqual(dt_next_2, d_obj_next_2.datetime)
         self.assertEqual(dt_last_2, d_obj_last_2.datetime)
 
+    def test_move_namedday_with_localized_weekday(self):
+        # Simulate French LC_TIME without changing the process-wide locale.
+        monday = delorean.Delorean(datetime(2024, 1, 1), timezone="UTC")
+        with mock.patch("time.strftime", return_value="lundi"):
+            self.assertEqual(monday.next_friday().date, date(2024, 1, 5))
+            self.assertEqual(monday.last_friday().date, date(2023, 12, 29))
+
     def test_move_namedday_function(self):
         dt_next = datetime(2013, 1, 4, 4, 31, 14, 148540, tzinfo=delorean.utc)
         dt_last = datetime(2012, 12, 28, 4, 31, 14, 148540, tzinfo=delorean.utc)

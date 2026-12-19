@@ -69,7 +69,7 @@ def move_datetime_namedday(dt, direction, unit):
         "sunday": 7,
     }
 
-    current_day = days[dt.strftime("%A").lower()]
+    current_day = dt.isoweekday()
     target_day = days[unit.lower()]
 
     if direction == "next":
